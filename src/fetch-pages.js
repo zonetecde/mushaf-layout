@@ -124,16 +124,6 @@ export function buildPages(pageVerses, chapters, version) {
         if (lines.length !== lineCount || Array.from({ length: lineCount }, (_, index) => !lines[index]).some(Boolean)) {
             throw new Error(`Lignes manquantes : page ${page}`);
         }
-        // Correctif temporaire : l’API place le numéro de 84:21 une ligne trop tôt en QPC V2.
-        if (version === 2 && page === 589) {
-            const marker = lines[12].words?.at(-1);
-            const lastWord = lines[13].words?.find(({ location }) => location === "84:21:6");
-            if (marker?.location === "84:21:7" && lastWord) {
-                lines[12].words.pop();
-                lastWord.word += ` ${marker.word}`;
-                lastWord.qpcV2 += ` ${marker.qpcV2}`;
-            }
-        }
         for (const line of lines) {
             if (line.type !== "text") continue;
             line.text = line.words.map((word) => word.word).join(" ");
